@@ -1,3 +1,42 @@
 <resources>
-    <string name="app_name">UCP2PAM</string>
+    <string name="app_name">TernakKU</string>
+
+    <!-- Auth Screens -->
+    <string name="login_title">Masuk ke TernakKU</string>
+    <string name="login_subtitle">Kelola data hewan ternak Anda</string>
+    <string name="register_title">Daftar Akun Baru</string>
+    <string name="register_subtitle">Buat akun untuk mulai mencatat ternak</string>
+    <string name="label_username">Username</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar</string>
+    <string name="nav_to_register">Belum punya akun? Daftar</string>
+    <string name="nav_to_login">Sudah punya akun? Masuk</string>
+
+    <!-- Home Screen -->
+    <string name="home_title">Katalog TernakKU</string>
+    <string name="search_placeholder">Cari nama atau jenis hewan...</string>
+    <string name="btn_logout">Keluar</string>
+    <string name="fab_add_hewan">Tambah Hewan</string>
+    <string name="empty_hewan_message">Belum ada data hewan ternak</string>
+
+    <!-- Form Hewan Screen -->
+    <string name="title_add_hewan">Tambah Data Hewan</string>
+    <string name="title_edit_hewan">Edit Data Hewan</string>
+    <string name="label_nama_hewan">Nama Hewan</string>
+    <string name="label_jenis_hewan">Jenis Hewan (Sapi, Kambing, dll)</string>
+    <string name="label_tanggal_lahir">Tanggal Lahir (YYYY-MM-DD)</string>
+    <string name="label_harga">Harga (Rp)</string>
+    <string name="label_status">Status (Tersedia / Terjual)</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_delete">Hapus Hewan</string>
+    <string name="confirm_delete_title">Hapus Data?</string>
+    <string name="confirm_delete_message">Apakah Anda yakin ingin menghapus data hewan ini?</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_confirm">Ya, Hapus</string>
+
+    <!-- General Messages -->
+    <string name="loading_message">Memuat data...</string>
+    <string name="error_empty_field">Semua kolom wajib diisi</string>
 </resources>
