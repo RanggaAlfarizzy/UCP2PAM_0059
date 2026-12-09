@@ -1,5 +1,6 @@
 package com.example.ucp2pam.ui.viewmodel
 
+import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -50,10 +51,20 @@ class AuthViewModel(
             return
         }
 
+        if (!Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()) {
+            _uiState.update { it.copy(errorMessage = "Format email tidak valid") }
+            return
+        }
+
+        if (password.length < 6) {
+            _uiState.update { it.copy(errorMessage = "Password minimal 6 karakter") }
+            return
+        }
+
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null, isLoginSuccess = false) }
 
-            val result = authRepository.login(email, password)
+            val result = authRepository.login(email.trim(), password)
             result.onSuccess { response ->
                 _uiState.update {
                     it.copy(
@@ -80,10 +91,20 @@ class AuthViewModel(
             return
         }
 
+        if (!Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()) {
+            _uiState.update { it.copy(errorMessage = "Format email tidak valid") }
+            return
+        }
+
+        if (password.length < 6) {
+            _uiState.update { it.copy(errorMessage = "Password minimal 6 karakter") }
+            return
+        }
+
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null, isRegisterSuccess = false) }
 
-            val result = authRepository.register(username, email, password)
+            val result = authRepository.register(username.trim(), email.trim(), password)
             result.onSuccess {
                 _uiState.update {
                     it.copy(

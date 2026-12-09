@@ -29,7 +29,7 @@ data class AuthResponse(
 
 data class UserData(
     @SerializedName("id")
-    val id: Int? = null,
+    val id: String? = null,
     @SerializedName("username")
     val username: String,
     @SerializedName("email")
