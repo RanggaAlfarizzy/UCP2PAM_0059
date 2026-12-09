@@ -23,7 +23,10 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -31,6 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -55,6 +59,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.example.ucp2pam.R
 import com.example.ucp2pam.ui.viewmodel.HewanViewModel
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
@@ -76,9 +81,22 @@ fun HewanFormScreen(
     var harga by remember { mutableStateOf("") }
     var status by remember { mutableStateOf("Tersedia") }
 
+    var expandedJenis by remember { mutableStateOf(false) }
+    val daftarJenisHewan = listOf("Sapi", "Kambing", "Domba", "Ayam", "Bebek", "Kerbau")
+
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showDatePickerDialog by remember { mutableStateOf(false) }
-    val datePickerState = rememberDatePickerState()
+    val datePickerState = rememberDatePickerState(
+        selectableDates = object : SelectableDates {
+            override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                return utcTimeMillis <= System.currentTimeMillis()
+            }
+
+            override fun isSelectableYear(year: Int): Boolean {
+                return year <= Calendar.getInstance().get(Calendar.YEAR)
+            }
+        }
+    )
 
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -232,14 +250,39 @@ fun HewanFormScreen(
 
             Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_medium)))
 
-            OutlinedTextField(
-                value = jenis,
-                onValueChange = { jenis = it },
-                label = { Text(text = stringResource(id = R.string.label_jenis_hewan)) },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+            ExposedDropdownMenuBox(
+                expanded = expandedJenis,
+                onExpandedChange = { expandedJenis = !expandedJenis },
                 modifier = Modifier.fillMaxWidth()
-            )
+            ) {
+                OutlinedTextField(
+                    value = jenis,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text(text = stringResource(id = R.string.label_jenis_hewan)) },
+                    trailingIcon = {
+                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedJenis)
+                    },
+                    modifier = Modifier
+                        .menuAnchor()
+                        .fillMaxWidth()
+                )
+
+                ExposedDropdownMenu(
+                    expanded = expandedJenis,
+                    onDismissRequest = { expandedJenis = false }
+                ) {
+                    daftarJenisHewan.forEach { pilihan ->
+                        DropdownMenuItem(
+                            text = { Text(text = pilihan) },
+                            onClick = {
+                                jenis = pilihan
+                                expandedJenis = false
+                            }
+                        )
+                    }
+                }
+            }
 
             Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_medium)))
 

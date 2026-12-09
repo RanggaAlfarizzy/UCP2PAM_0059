@@ -11,6 +11,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 data class HewanUiState(
     val hewanList: List<Hewan> = emptyList(),
@@ -29,6 +32,9 @@ class HewanViewModel(
 
     private val _uiState = MutableStateFlow(HewanUiState())
     val uiState: StateFlow<HewanUiState> = _uiState.asStateFlow()
+
+    // Regex untuk membatasi nama hewan (hanya huruf, angka, spasi, dan tanda hubung)
+    private val validNameRegex = Regex("^[a-zA-Z0-9\\s-]+$")
 
     init {
         loadHewanList()
@@ -111,11 +117,24 @@ class HewanViewModel(
             return
         }
 
+        if (!validNameRegex.matches(nama.trim())) {
+            _uiState.update { it.copy(errorMessage = "Nama hewan hanya boleh berisi huruf, angka, dan spasi") }
+            return
+        }
+
+        if (!tanggalLahir.isNullOrBlank()) {
+            val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+            if (tanggalLahir > today) {
+                _uiState.update { it.copy(errorMessage = "Tanggal lahir tidak boleh melebihi hari ini") }
+                return
+            }
+        }
+
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null, isOperationSuccess = false) }
             val request = HewanRequest(
-                nama = nama,
-                jenis = jenis,
+                nama = nama.trim(),
+                jenis = jenis.trim(),
                 tanggalLahir = tanggalLahir,
                 harga = harga,
                 status = status
@@ -154,11 +173,24 @@ class HewanViewModel(
             return
         }
 
+        if (!validNameRegex.matches(nama.trim())) {
+            _uiState.update { it.copy(errorMessage = "Nama hewan hanya boleh berisi huruf, angka, dan spasi") }
+            return
+        }
+
+        if (!tanggalLahir.isNullOrBlank()) {
+            val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+            if (tanggalLahir > today) {
+                _uiState.update { it.copy(errorMessage = "Tanggal lahir tidak boleh melebihi hari ini") }
+                return
+            }
+        }
+
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null, isOperationSuccess = false) }
             val request = HewanRequest(
-                nama = nama,
-                jenis = jenis,
+                nama = nama.trim(),
+                jenis = jenis.trim(),
                 tanggalLahir = tanggalLahir,
                 harga = harga,
                 status = status
